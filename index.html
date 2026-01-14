@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>行為紀錄與獎賞 | Muji Life</title>
+    <title>行為紀錄與獎賞 | Behavior to reward</title>
     
     <script src="https://cdn.tailwindcss.com"></script>
     
@@ -14,7 +14,7 @@
             theme: {
                 extend: {
                     colors: {
-                        muji: {
+                        behav: {
                             bg: '#F7F7F2',       // 米白背景
                             card: '#FFFFFF',     // 純白卡片
                             text: '#4A4A4A',     // 深灰文字
@@ -101,16 +101,16 @@
         }
     </style>
 </head>
-<body class="min-h-screen pb-32 safe-bottom selection:bg-muji-accent selection:text-white">
+<body class="min-h-screen pb-32 safe-bottom selection:bg-behav-accent selection:text-white">
 
-    <header class="sticky top-0 z-40 bg-[#F7F7F2]/95 backdrop-blur-sm border-b border-muji-border shadow-sm">
+    <header class="sticky top-0 z-40 bg-[#F7F7F2]/95 backdrop-blur-sm border-b border-behav-border shadow-sm">
         <div class="max-w-md mx-auto px-4 h-14 flex items-center justify-center relative">
-            <h1 class="text-lg font-bold tracking-widest text-muji-text">行為紀錄帳</h1>
+            <h1 class="text-lg font-bold tracking-widest text-behav-text">行為紀錄帳</h1>
             </div>
     </header>
 
     <div id="toastContainer" class="fixed top-20 left-1/2 transform -translate-x-1/2 z-50 pointer-events-none transition-opacity duration-300 opacity-0">
-        <div class="bg-muji-text text-white px-4 py-2 rounded-full shadow-lg text-sm font-medium flex items-center gap-2">
+        <div class="bg-behav-text text-white px-4 py-2 rounded-full shadow-lg text-sm font-medium flex items-center gap-2">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
             <span id="toastMessage">已儲存</span>
         </div>
@@ -122,100 +122,100 @@
             <div id="trackerList" class="space-y-6"></div>
             <div id="emptyState" class="hidden text-center py-24 flex flex-col items-center justify-center opacity-60">
                 <svg class="w-12 h-12 text-gray-300 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
-                <p class="text-muji-subtext text-sm">暫無項目，請至「設定」新增</p>
+                <p class="text-behav-subtext text-sm">暫無項目，請至「設定」新增</p>
             </div>
         </div>
 
         <div id="view-rewards" class="hidden space-y-6 animate-fade-in pb-20">
-            <div class="bg-white p-4 rounded-xl shadow-soft border border-muji-border text-center mb-4">
-                <h2 class="text-sm font-bold text-muji-accent">待領取獎勵清單</h2>
-                <p class="text-[10px] text-muji-subtext">點選圓圈確認已領取實體獎勵</p>
+            <div class="bg-white p-4 rounded-xl shadow-soft border border-behav-border text-center mb-4">
+                <h2 class="text-sm font-bold text-behav-accent">待領取獎勵清單</h2>
+                <p class="text-[10px] text-behav-subtext">點選圓圈確認已領取實體獎勵</p>
             </div>
             <div id="rewardListContainer" class="space-y-4"></div>
             <div id="emptyRewardState" class="hidden text-center py-20 opacity-60">
-                <p class="text-muji-subtext text-sm">目前沒有待領取的獎勵</p>
+                <p class="text-behav-subtext text-sm">目前沒有待領取的獎勵</p>
             </div>
         </div>
 
         <div id="view-manage" class="hidden space-y-6 animate-fade-in pb-20">
-            <div class="bg-white p-6 rounded-xl shadow-soft border border-muji-border/50">
-                <h3 class="font-bold text-muji-text mb-5 border-l-4 border-muji-accent pl-3 text-base">新增行為設定</h3>
+            <div class="bg-white p-6 rounded-xl shadow-soft border border-behav-border/50">
+                <h3 class="font-bold text-behav-text mb-5 border-l-4 border-behav-accent pl-3 text-base">新增行為設定</h3>
                 <form id="addForm" onsubmit="handleAdd(event)" class="space-y-5">
                     <div>
-                        <label class="block text-xs font-bold text-muji-subtext mb-1.5">行為名稱 *</label>
-                        <input type="text" id="inputBehavior" required class="w-full bg-[#FAFAFA] border border-gray-200 rounded-lg p-3 text-sm focus:border-muji-accent outline-none transition">
+                        <label class="block text-xs font-bold text-behav-subtext mb-1.5">行為名稱 *</label>
+                        <input type="text" id="inputBehavior" required class="w-full bg-[#FAFAFA] border border-gray-200 rounded-lg p-3 text-sm focus:border-behav-accent outline-none transition">
                     </div>
                     <div>
-                        <label class="block text-xs font-bold text-muji-subtext mb-1.5">指派給 (可選歷史紀錄) *</label>
-                        <input type="text" id="inputAssignee" list="assigneeHistory" required class="w-full bg-[#FAFAFA] border border-gray-200 rounded-lg p-3 text-sm focus:border-muji-accent outline-none transition">
+                        <label class="block text-xs font-bold text-behav-subtext mb-1.5">指派給 (可選歷史紀錄) *</label>
+                        <input type="text" id="inputAssignee" list="assigneeHistory" required class="w-full bg-[#FAFAFA] border border-gray-200 rounded-lg p-3 text-sm focus:border-behav-accent outline-none transition">
                         <datalist id="assigneeHistory"></datalist>
                     </div>
                     <div>
-                        <label class="block text-xs font-bold text-muji-subtext mb-1.5">獎勵內容 *</label>
-                        <input type="text" id="inputReward" required class="w-full bg-[#FAFAFA] border border-gray-200 rounded-lg p-3 text-sm focus:border-muji-accent outline-none transition">
+                        <label class="block text-xs font-bold text-behav-subtext mb-1.5">獎勵內容 *</label>
+                        <input type="text" id="inputReward" required class="w-full bg-[#FAFAFA] border border-gray-200 rounded-lg p-3 text-sm focus:border-behav-accent outline-none transition">
                     </div>
                     <div>
-                        <label class="block text-xs font-bold text-muji-subtext mb-1.5">星星目標個數 (正整數) *</label>
+                        <label class="block text-xs font-bold text-behav-subtext mb-1.5">星星目標個數 (正整數) *</label>
                         <div class="flex items-center gap-2">
-                            <input type="number" id="inputStars" required min="1" max="50" value="7" class="w-24 bg-[#FAFAFA] border border-gray-200 rounded-lg p-3 text-sm focus:border-muji-accent outline-none transition text-center font-bold text-muji-accent">
+                            <input type="number" id="inputStars" required min="1" max="50" value="7" class="w-24 bg-[#FAFAFA] border border-gray-200 rounded-lg p-3 text-sm focus:border-behav-accent outline-none transition text-center font-bold text-behav-accent">
                             <span class="text-xs text-gray-400">顆</span>
                         </div>
                     </div>
                     <div class="grid grid-cols-2 gap-3">
                         <div>
-                            <label class="block text-xs font-bold text-muji-subtext mb-1.5">開始日期 (選填)</label>
+                            <label class="block text-xs font-bold text-behav-subtext mb-1.5">開始日期 (選填)</label>
                             <input type="date" id="inputStart" class="w-full bg-[#FAFAFA] border border-gray-200 rounded-lg p-3 text-sm text-gray-600">
                         </div>
                         <div>
-                            <label class="block text-xs font-bold text-muji-subtext mb-1.5">結束日期 (選填)</label>
+                            <label class="block text-xs font-bold text-behav-subtext mb-1.5">結束日期 (選填)</label>
                             <input type="date" id="inputEnd" class="w-full bg-[#FAFAFA] border border-gray-200 rounded-lg p-3 text-sm text-gray-600">
                         </div>
                     </div>
                     <div>
-                        <label class="block text-xs font-bold text-muji-subtext mb-1.5">參考圖片 (選填)</label>
-                        <input type="file" id="inputImage" accept="image/*" class="w-full text-xs text-gray-500 file:mr-3 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-gray-100 file:text-muji-text hover:file:bg-gray-200">
+                        <label class="block text-xs font-bold text-behav-subtext mb-1.5">參考圖片 (選填)</label>
+                        <input type="file" id="inputImage" accept="image/*" class="w-full text-xs text-gray-500 file:mr-3 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-gray-100 file:text-behav-text hover:file:bg-gray-200">
                     </div>
-                    <button type="submit" class="w-full bg-muji-text text-white py-3.5 rounded-lg font-bold shadow-md hover:opacity-90 transition active:scale-[0.98]">加入清單</button>
+                    <button type="submit" class="w-full bg-behav-text text-white py-3.5 rounded-lg font-bold shadow-md hover:opacity-90 transition active:scale-[0.98]">加入清單</button>
                 </form>
             </div>
 
-            <div class="bg-white p-5 rounded-xl shadow-soft border border-muji-border/50">
-                <h3 class="font-bold text-muji-text mb-4 border-l-4 border-muji-danger pl-3 text-base">刪除行為</h3>
+            <div class="bg-white p-5 rounded-xl shadow-soft border border-behav-border/50">
+                <h3 class="font-bold text-behav-text mb-4 border-l-4 border-behav-danger pl-3 text-base">刪除行為</h3>
                 <div id="deleteListContainer" class="space-y-2 mb-4 max-h-60 overflow-y-auto pr-1"></div>
-                <button onclick="confirmDelete()" class="w-full border border-muji-danger text-muji-danger py-2.5 rounded-lg font-bold hover:bg-red-50 transition active:scale-[0.98]">刪除選取項目</button>
+                <button onclick="confirmDelete()" class="w-full border border-behav-danger text-behav-danger py-2.5 rounded-lg font-bold hover:bg-red-50 transition active:scale-[0.98]">刪除選取項目</button>
             </div>
         </div>
 
         <div id="view-history" class="hidden animate-fade-in pb-20">
-            <div class="bg-white rounded-xl shadow-soft border border-muji-border overflow-hidden">
-                <div class="p-4 border-b border-muji-border bg-gray-50 flex justify-between items-center">
-                    <h3 class="font-bold text-muji-text">操作紀錄</h3>
-                    <button onclick="clearHistory()" class="text-xs text-muji-subtext hover:text-muji-danger px-2 py-1 rounded hover:bg-gray-200 transition">清空</button>
+            <div class="bg-white rounded-xl shadow-soft border border-behav-border overflow-hidden">
+                <div class="p-4 border-b border-behav-border bg-gray-50 flex justify-between items-center">
+                    <h3 class="font-bold text-behav-text">操作紀錄</h3>
+                    <button onclick="clearHistory()" class="text-xs text-behav-subtext hover:text-behav-danger px-2 py-1 rounded hover:bg-gray-200 transition">清空</button>
                 </div>
                 <div id="historyList" class="divide-y divide-gray-100 max-h-[75vh] overflow-y-auto p-2"></div>
             </div>
         </div>
 
         <div id="view-data" class="hidden animate-fade-in space-y-6 pb-20">
-            <div class="bg-white p-6 rounded-xl shadow-soft border border-muji-border text-center space-y-4">
+            <div class="bg-white p-6 rounded-xl shadow-soft border border-behav-border text-center space-y-4">
                 <div class="p-4 bg-gray-50 rounded-full w-16 h-16 mx-auto flex items-center justify-center text-3xl">📤</div>
-                <h3 class="font-bold text-muji-text">匯出資料</h3>
-                <p class="text-xs text-muji-subtext">備份所有設定、星星進度與紀錄</p>
-                <button onclick="exportData()" class="w-full bg-muji-text text-white py-3.5 rounded-lg font-bold hover:bg-black transition shadow-sm">下載備份檔案 (.json)</button>
+                <h3 class="font-bold text-behav-text">匯出資料</h3>
+                <p class="text-xs text-behav-subtext">備份所有設定、星星進度與紀錄</p>
+                <button onclick="exportData()" class="w-full bg-behav-text text-white py-3.5 rounded-lg font-bold hover:bg-black transition shadow-sm">下載備份檔案 (.json)</button>
             </div>
-            <div class="bg-white p-6 rounded-xl shadow-soft border border-muji-border text-center space-y-4">
+            <div class="bg-white p-6 rounded-xl shadow-soft border border-behav-border text-center space-y-4">
                 <div class="p-4 bg-gray-50 rounded-full w-16 h-16 mx-auto flex items-center justify-center text-3xl">📥</div>
-                <h3 class="font-bold text-muji-text">匯入資料</h3>
-                <p class="text-xs text-muji-subtext">請選擇先前備份的 JSON 檔案</p>
+                <h3 class="font-bold text-behav-text">匯入資料</h3>
+                <p class="text-xs text-behav-subtext">請選擇先前備份的 JSON 檔案</p>
                 <input type="file" id="importFile" accept=".json" class="hidden" onchange="importData(this)">
-                <button onclick="document.getElementById('importFile').click()" class="w-full border border-muji-text text-muji-text py-3.5 rounded-lg font-bold hover:bg-gray-50 transition">選擇檔案還原</button>
+                <button onclick="document.getElementById('importFile').click()" class="w-full border border-behav-text text-behav-text py-3.5 rounded-lg font-bold hover:bg-gray-50 transition">選擇檔案還原</button>
             </div>
         </div>
     </main>
 
-    <nav class="fixed bottom-0 left-0 right-0 bg-white border-t border-muji-border pb-safe pt-2 px-2 z-50 shadow-[0_-2px_10px_rgba(0,0,0,0.02)]">
+    <nav class="fixed bottom-0 left-0 right-0 bg-white border-t border-behav-border pb-safe pt-2 px-2 z-50 shadow-[0_-2px_10px_rgba(0,0,0,0.02)]">
         <div class="max-w-md mx-auto grid grid-cols-5 gap-1">
-            <button onclick="switchView('tracker')" id="nav-tracker" class="flex flex-col items-center justify-center p-2 text-muji-accent transition-colors duration-200">
+            <button onclick="switchView('tracker')" id="nav-tracker" class="flex flex-col items-center justify-center p-2 text-behav-accent transition-colors duration-200">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mb-1" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" /></svg>
                 <span class="text-[10px] font-medium">行為</span>
             </button>
@@ -238,26 +238,26 @@
         </div>
     </nav>
 
-    <button onclick="saveAll(true)" id="fabSave" class="fixed bottom-24 right-4 bg-muji-text text-white p-3.5 rounded-full shadow-lg z-30 hover:scale-105 active:scale-95 transition-transform flex items-center justify-center">
+    <button onclick="saveAll(true)" id="fabSave" class="fixed bottom-24 right-4 bg-behav-text text-white p-3.5 rounded-full shadow-lg z-30 hover:scale-105 active:scale-95 transition-transform flex items-center justify-center">
         <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4" /></svg>
     </button>
 
     <div id="modalBackdrop" class="fixed inset-0 z-[60] modal-backdrop hidden flex items-center justify-center p-4 transition-opacity duration-300 opacity-0">
         
         <div id="simpleModal" class="bg-white rounded-xl shadow-modal max-w-xs w-full p-6 text-center transform scale-95 transition-transform duration-300 hidden">
-            <h3 id="simpleModalTitle" class="text-lg font-bold text-muji-text mb-3">提示</h3>
+            <h3 id="simpleModalTitle" class="text-lg font-bold text-behav-text mb-3">提示</h3>
             <p id="simpleModalDesc" class="text-sm text-gray-600 mb-6 leading-relaxed whitespace-pre-line"></p>
             <div id="simpleModalBtns" class="flex gap-3">
                 </div>
         </div>
 
         <div id="inputModal" class="bg-white rounded-xl shadow-modal max-w-xs w-full p-6 text-center transform scale-95 transition-transform duration-300 hidden">
-            <h3 id="inputModalTitle" class="text-lg font-bold text-muji-text mb-2">請輸入原因</h3>
-            <p id="inputModalDesc" class="text-xs text-muji-subtext mb-4">操作需留下紀錄</p>
-            <textarea id="inputModalText" class="w-full border border-gray-300 rounded-lg p-3 text-sm mb-4 h-24 focus:outline-none focus:border-muji-accent resize-none placeholder-gray-300" placeholder="例如：誤觸、表現不佳..."></textarea>
+            <h3 id="inputModalTitle" class="text-lg font-bold text-behav-text mb-2">請輸入原因</h3>
+            <p id="inputModalDesc" class="text-xs text-behav-subtext mb-4">操作需留下紀錄</p>
+            <textarea id="inputModalText" class="w-full border border-gray-300 rounded-lg p-3 text-sm mb-4 h-24 focus:outline-none focus:border-behav-accent resize-none placeholder-gray-300" placeholder="例如：誤觸、表現不佳..."></textarea>
             <div class="flex gap-3">
                 <button id="inputModalCancel" class="flex-1 py-2.5 rounded-lg border border-gray-300 text-gray-500 font-medium hover:bg-gray-50">取消</button>
-                <button id="inputModalConfirm" class="flex-1 py-2.5 rounded-lg bg-muji-text text-white font-bold hover:opacity-90">確認</button>
+                <button id="inputModalConfirm" class="flex-1 py-2.5 rounded-lg bg-behav-text text-white font-bold hover:opacity-90">確認</button>
             </div>
         </div>
 
@@ -265,7 +265,7 @@
 
     <script>
         // --- State Management ---
-        const STORAGE_KEY = 'muji_final_v1';
+        const STORAGE_KEY = 'behav_final_v1';
         let state = {
             items: [],      
             rewards: [],    
@@ -288,12 +288,12 @@
             ['tracker', 'rewards', 'manage', 'history', 'data'].forEach(v => {
                 document.getElementById(`view-${v}`).classList.add('hidden');
                 const nav = document.getElementById(`nav-${v}`);
-                nav.classList.remove('text-muji-accent');
+                nav.classList.remove('text-behav-accent');
                 nav.classList.add('text-gray-300');
             });
             document.getElementById(`view-${viewName}`).classList.remove('hidden');
             const activeNav = document.getElementById(`nav-${viewName}`);
-            activeNav.classList.add('text-muji-accent');
+            activeNav.classList.add('text-behav-accent');
             activeNav.classList.remove('text-gray-300');
 
             const fab = document.getElementById('fabSave');
@@ -353,7 +353,7 @@
                 document.getElementById('simpleModalTitle').innerText = title;
                 document.getElementById('simpleModalDesc').innerText = msg;
                 const btns = document.getElementById('simpleModalBtns');
-                btns.innerHTML = `<button onclick="modal.hideBackdrop()" class="w-full py-2.5 rounded-lg bg-muji-text text-white font-bold hover:opacity-90">確認</button>`;
+                btns.innerHTML = `<button onclick="modal.hideBackdrop()" class="w-full py-2.5 rounded-lg bg-behav-text text-white font-bold hover:opacity-90">確認</button>`;
             },
 
             // Replaces confirm()
@@ -365,7 +365,7 @@
                 const btns = document.getElementById('simpleModalBtns');
                 btns.innerHTML = `
                     <button onclick="modal.hideBackdrop()" class="flex-1 py-2.5 rounded-lg border border-gray-300 text-gray-500 font-medium hover:bg-gray-50">取消</button>
-                    <button id="modalConfirmBtnRaw" class="flex-1 py-2.5 rounded-lg bg-muji-text text-white font-bold hover:opacity-90">確認</button>
+                    <button id="modalConfirmBtnRaw" class="flex-1 py-2.5 rounded-lg bg-behav-text text-white font-bold hover:opacity-90">確認</button>
                 `;
                 document.getElementById('modalConfirmBtnRaw').onclick = () => {
                     onConfirm();
@@ -419,7 +419,7 @@
             const grouped = groupBy(state.items, 'assignee');
             Object.keys(grouped).sort().forEach(assignee => {
                 const header = document.createElement('div');
-                header.innerHTML = `<div class="flex items-center gap-2 mb-3 mt-6 pl-1"><span class="w-1.5 h-4 bg-muji-accent rounded-full"></span><h2 class="font-bold text-muji-subtext tracking-widest text-sm">${assignee}</h2></div>`;
+                header.innerHTML = `<div class="flex items-center gap-2 mb-3 mt-6 pl-1"><span class="w-1.5 h-4 bg-behav-accent rounded-full"></span><h2 class="font-bold text-behav-subtext tracking-widest text-sm">${assignee}</h2></div>`;
                 container.appendChild(header);
 
                 grouped[assignee].forEach(item => {
@@ -437,7 +437,7 @@
                     item.stars.forEach((star, idx) => {
                         const filled = star.active;
                         const timeText = filled && star.time ? 
-                            `<div class="text-[9px] text-muji-accent font-mono mb-1 leading-none tracking-tighter">${star.time.split(' ')[0]}<br>${star.time.split(' ')[1]}</div>` : `<div class="h-[20px]"></div>`;
+                            `<div class="text-[9px] text-behav-accent font-mono mb-1 leading-none tracking-tighter">${star.time.split(' ')[0]}<br>${star.time.split(' ')[1]}</div>` : `<div class="h-[20px]"></div>`;
                         
                         starsHtml += `
                             <div class="flex flex-col items-center cursor-pointer min-w-[32px] select-none group" onclick="handleStar('${item.id}', ${idx})">
@@ -446,15 +446,15 @@
                             </div>`;
                     });
 
-                    const completedText = isCompleted ? `<span class="text-muji-completed font-bold text-xs animate-pulse ml-2">已完成</span>` : '';
+                    const completedText = isCompleted ? `<span class="text-behav-completed font-bold text-xs animate-pulse ml-2">已完成</span>` : '';
                     
                     // Redeem Button (Only when completed)
-                    const redeemBtnClass = isCompleted ? "bg-muji-completed text-white shadow-md hover:bg-red-700" : "bg-gray-100 text-gray-300 cursor-not-allowed";
+                    const redeemBtnClass = isCompleted ? "bg-behav-completed text-white shadow-md hover:bg-red-700" : "bg-gray-100 text-gray-300 cursor-not-allowed";
                     const redeemBtnAction = isCompleted ? `onclick="confirmRedeem('${item.id}')"` : "";
 
                     // Reset All Button (Always active if there are stars)
                     const hasStars = activeCount > 0;
-                    const resetBtnClass = hasStars ? "text-gray-400 hover:text-muji-danger" : "text-gray-200 cursor-not-allowed";
+                    const resetBtnClass = hasStars ? "text-gray-400 hover:text-behav-danger" : "text-gray-200 cursor-not-allowed";
                     const resetBtnAction = hasStars ? `onclick="confirmResetAll('${item.id}')"` : "";
 
                     let dateInfo = "無期限";
@@ -465,7 +465,7 @@
                             ${imgHtml}
                             <div class="p-3.5 flex-1 flex flex-col justify-between overflow-hidden">
                                 <div class="flex justify-between items-start gap-2">
-                                    <h3 class="font-bold text-muji-text text-base leading-tight line-clamp-2">${item.behavior}</h3>
+                                    <h3 class="font-bold text-behav-text text-base leading-tight line-clamp-2">${item.behavior}</h3>
                                     <div class="flex gap-2">
                                         <button ${resetBtnAction} class="${resetBtnClass} p-1" title="移除所有星星">
                                             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
@@ -477,7 +477,7 @@
                                     </div>
                                 </div>
                                 <div class="mt-1">
-                                    <p class="text-xs text-muji-subtext truncate">🎁 ${item.reward}</p>
+                                    <p class="text-xs text-behav-subtext truncate">🎁 ${item.reward}</p>
                                     ${completedText}
                                 </div>
                                 <div class="text-[10px] text-gray-400 text-right mt-auto pt-1 border-t border-gray-50 flex justify-between">
@@ -577,12 +577,12 @@
             const grouped = groupBy(state.rewards, 'assignee');
             Object.keys(grouped).sort().forEach(assignee => {
                 const header = document.createElement('div');
-                header.innerHTML = `<div class="flex items-center gap-2 mb-2 mt-4 pl-1"><span class="w-1.5 h-4 bg-muji-accent rounded-full"></span><h2 class="font-bold text-muji-subtext tracking-widest text-sm">${assignee}</h2></div>`;
+                header.innerHTML = `<div class="flex items-center gap-2 mb-2 mt-4 pl-1"><span class="w-1.5 h-4 bg-behav-accent rounded-full"></span><h2 class="font-bold text-behav-subtext tracking-widest text-sm">${assignee}</h2></div>`;
                 container.appendChild(header);
 
                 grouped[assignee].forEach(r => {
-                    const fulfilledClass = r.is_fulfilled ? "bg-gray-50 opacity-60" : "bg-white border-l-4 border-muji-star shadow-soft";
-                    const textClass = r.is_fulfilled ? "line-through text-gray-400" : "text-muji-text font-bold";
+                    const fulfilledClass = r.is_fulfilled ? "bg-gray-50 opacity-60" : "bg-white border-l-4 border-behav-star shadow-soft";
+                    const textClass = r.is_fulfilled ? "line-through text-gray-400" : "text-behav-text font-bold";
                     const radioChecked = r.is_fulfilled ? "checked disabled" : "";
                     
                     const row = document.createElement('div');
@@ -598,7 +598,7 @@
                         <div class="ml-4 flex flex-col items-center pl-4 border-l border-gray-100">
                              <label class="flex flex-col items-center cursor-pointer group">
                                 <input type="radio" name="reward_${r.id}" class="custom-checkbox mb-1" ${radioChecked} onclick="handleFulfill('${r.id}')">
-                                <span class="text-[10px] text-gray-400 group-hover:text-muji-accent">領取</span>
+                                <span class="text-[10px] text-gray-400 group-hover:text-behav-accent">領取</span>
                             </label>
                         </div>
                     `;
@@ -656,7 +656,7 @@
                 const d = document.createElement('div');
                 d.className = "flex items-center gap-3 p-3 border-b border-gray-100 hover:bg-red-50 rounded transition cursor-pointer";
                 d.onclick = (e) => { if(e.target.type!=='checkbox') d.querySelector('input').click(); };
-                d.innerHTML = `<input type="checkbox" value="${i.id}" class="custom-checkbox flex-shrink-0"><div class="flex-1"><div class="text-sm font-medium text-muji-text">${i.behavior}</div><div class="text-xs text-gray-400">${i.assignee} (目標 ${i.targetStars || 7} 星)</div></div>`;
+                d.innerHTML = `<input type="checkbox" value="${i.id}" class="custom-checkbox flex-shrink-0"><div class="flex-1"><div class="text-sm font-medium text-behav-text">${i.behavior}</div><div class="text-xs text-gray-400">${i.assignee} (目標 ${i.targetStars || 7} 星)</div></div>`;
                 c.appendChild(d);
             });
         }
@@ -676,14 +676,14 @@
             c.innerHTML = '';
             state.history.forEach(h => {
                 let color = 'text-gray-500';
-                if(h.type === 'star_add') color = 'text-muji-star';
-                if(h.type === 'redeem') color = 'text-muji-success';
-                if(h.type === 'star_remove' || h.type === 'reset_all' || h.type === 'delete') color = 'text-muji-danger';
+                if(h.type === 'star_add') color = 'text-behav-star';
+                if(h.type === 'redeem') color = 'text-behav-success';
+                if(h.type === 'star_remove' || h.type === 'reset_all' || h.type === 'delete') color = 'text-behav-danger';
 
                 const d = document.createElement('div');
                 d.className = "p-3 text-xs hover:bg-gray-50 transition";
                 d.innerHTML = `
-                    <div class="flex justify-between mb-1"><span class="font-bold text-muji-text">${h.subject}</span><span class="text-gray-400">${h.time}</span></div>
+                    <div class="flex justify-between mb-1"><span class="font-bold text-behav-text">${h.subject}</span><span class="text-gray-400">${h.time}</span></div>
                     <div class="${color} font-medium">${h.desc}</div>
                     ${h.reason !== '-' ? `<div class="bg-gray-100 p-1.5 mt-1.5 rounded text-gray-500">原因: ${h.reason}</div>` : ''}
                 `;
@@ -726,7 +726,7 @@
             const blob = new Blob([JSON.stringify(state)], {type: "application/json"});
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
-            a.href = url; a.download = `muji_backup_${new Date().toISOString().split('T')[0]}.json`;
+            a.href = url; a.download = `behav_backup_${new Date().toISOString().split('T')[0]}.json`;
             a.click();
         }
         function importData(input) {
